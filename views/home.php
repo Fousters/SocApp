@@ -1,32 +1,60 @@
-<?php if (isset($_SESSION['success'])): ?>
-    <div class="alert alert-success"><?= $_SESSION['success'] ?></div>
-    <?php unset($_SESSION['success']); ?>
-<?php endif; ?>
+<div class="create-post">
+    <form method="POST" action="index.php?page=post" enctype="multipart/form-data">
+        <textarea name="content" placeholder="Что у вас нового?"></textarea>
+        <div class="file-input-wrapper">
+            <label for="media-upload">📎 Прикрепить файл</label>
+            <input type="file" id="media-upload" name="media" accept="image/*,video/*">
+            <span class="file-name" id="file-name">Файл не выбран</span>
+        </div>
+        <button type="submit" style="margin-top: 12px; width: 100%;">Опубликовать</button>
+    </form>
+</div>
 
-<h2>📰 Лента новостей</h2>
+<h2>Лента новостей</h2>
 
-<form method="POST" action="index.php?page=post" style="margin-bottom: 30px;">
-    <textarea name="content" placeholder="Что у вас нового? Поделитесь мыслями..." required></textarea>
-    <button type="submit">Опубликовать</button>
-</form>
+<?php if (empty($posts)): ?>
+    <div class="empty-state">Пока нет постов. Будьте первым!</div>
+<?php else: ?>
+    <?php foreach ($posts as $post): ?>
+        <div class="post">
+            <div class="post-header">
+                <span class="post-author"><?= htmlspecialchars($post['username']) ?></span>
+                <span class="post-date"><?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></span>
+            </div>
 
-<div class="posts">
-    <?php if (empty($posts)): ?>
-        <div class="empty-state">Пока нет постов. Будьте первым!</div>
-    <?php else: ?>
-        <?php foreach ($posts as $post): ?>
-            <div class="post">
-                <strong>👤 <?= htmlspecialchars($post['username']) ?></strong>
-                <p><?= nl2br(htmlspecialchars($post['content'])) ?></p>
-                <small>📅 <?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></small>
+            <?php if (!empty($post['content'])): ?>
+                <div class="post-content"><?= nl2br(htmlspecialchars($post['content'])) ?></div>
+            <?php endif; ?>
 
-                <form method="POST" action="index.php?page=like" style="display: inline; margin-top: 10px;">
+            <?php if (!empty($post['image'])): ?>
+                <div class="post-media">
+                    <?php if ($post['media_type'] === 'video'): ?>
+                        <video controls>
+                            <source src="<?= htmlspecialchars($post['image']) ?>" type="video/mp4">
+                            Ваш браузер не поддерживает видео.
+                        </video>
+                    <?php else: ?>
+                        <img src="<?= htmlspecialchars($post['image']) ?>" alt="Медиа поста">
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="post-actions">
+                <form method="POST" action="index.php?page=like" style="display: inline;">
                     <input type="hidden" name="post_id" value="<?= $post['id'] ?>">
-                    <button type="submit" class="like-btn">
+                    <button type="submit" class="like-btn <?= $post['user_liked'] ? 'liked' : '' ?>">
                         <?= $post['user_liked'] ? '❤️' : '🤍' ?> <?= $post['likes_count'] ?>
                     </button>
                 </form>
             </div>
-        <?php endforeach; ?>
-    <?php endif; ?>
-</div>
+        </div>
+    <?php endforeach; ?>
+<?php endif; ?>
+
+<script>
+    // Показ имени выбранного файла
+    document.getElementById('media-upload').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name || 'Файл не выбран';
+        document.getElementById('file-name').textContent = fileName;
+    });
+</script>

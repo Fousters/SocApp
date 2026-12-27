@@ -8,8 +8,16 @@ class ProfileController {
             header('Location: index.php?page=login');
             exit;
         }
-        $user = User::getById($_SESSION['user_id']);
-        $posts = Post::getByUser($_SESSION['user_id']);
+
+        $userId = $_GET['id'] ?? $_SESSION['user_id'];
+        $user = User::getById($userId);
+
+        if (!$user) {
+            header('Location: index.php');
+            exit;
+        }
+
+        $posts = Post::getByUser($userId);
         $view = __DIR__ . '/../views/profile.php';
         require __DIR__ . '/../views/layout.php';
     }

@@ -5,8 +5,8 @@ class User {
     public static function register($username, $email, $password, $fullName) {
         $db = Database::getInstance();
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $db->prepare("INSERT INTO users (username, email, password_hash, full_name)
-                              VALUES (?, ?, ?, ?)");
+        $stmt = $db->prepare("INSERT INTO users (username, email, password_hash, full_name, theme)
+                              VALUES (?, ?, ?, ?, 'light')");
         return $stmt->execute([$username, $email, $hash, $fullName]);
     }
 
@@ -30,6 +30,13 @@ class User {
 
     public static function getAll() {
         $db = Database::getInstance();
-        return $db->query("SELECT id, username, full_name, avatar FROM users")->fetchAll();
+        return $db->query("SELECT id, username, full_name, avatar FROM users ORDER BY username")->fetchAll();
+    }
+
+    public static function setTheme($userId, $theme) {
+        $db = Database::getInstance();
+        $theme = in_array($theme, ['light', 'dark']) ? $theme : 'light';
+        $stmt = $db->prepare("UPDATE users SET theme = ? WHERE id = ?");
+        return $stmt->execute([$theme, $userId]);
     }
 }

@@ -1,3 +1,43 @@
+/* ===== CSS-переменные для тем ===== */
+:root {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f7f8fa;
+    --text-primary: #1c1e21;
+    --text-secondary: #65676b;
+    --text-muted: #8a8d91;
+    --accent: #1877f2;
+    --accent-hover: #166fe5;
+    --accent-light: #e7f3ff;
+    --border: #e4e6eb;
+    --hover: #f2f2f2;
+    --success: #31a24c;
+    --danger: #e41e3f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --radius: 8px;
+    --radius-lg: 12px;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #18191a;
+    --bg-secondary: #242526;
+    --bg-tertiary: #3a3b3c;
+    --text-primary: #e4e6eb;
+    --text-secondary: #b0b3b8;
+    --text-muted: #8a8d91;
+    --accent: #4a90e2;
+    --accent-hover: #5ba0f2;
+    --accent-light: #2a3f5f;
+    --border: #3e4042;
+    --hover: #3a3b3c;
+    --success: #4caf50;
+    --danger: #ff4444;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Базовые стили ===== */
 * {
     margin: 0;
     padding: 0;
@@ -5,315 +45,527 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: #f0f2f5;
-    color: #1c1e21;
-    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    transition: background-color 0.2s, color 0.2s;
 }
 
+/* ===== Шапка ===== */
 header {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 15px 30px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 12px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow);
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 header a {
-    color: white;
+    color: var(--text-secondary);
     text-decoration: none;
-    margin: 0 12px;
+    padding: 8px 14px;
+    border-radius: var(--radius);
     font-weight: 500;
-    transition: opacity 0.3s;
+    font-size: 14px;
+    transition: background-color 0.15s, color 0.15s;
 }
 
 header a:hover {
-    opacity: 0.8;
+    background: var(--hover);
+    color: var(--text-primary);
+}
+
+header a.active {
+    color: var(--accent);
+    background: var(--accent-light);
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent) !important;
+    letter-spacing: -0.5px;
 }
 
+.logo:hover {
+    background: transparent !important;
+}
+
+/* ===== Переключатель темы ===== */
+.theme-toggle {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+    transition: background-color 0.15s;
+}
+
+.theme-toggle:hover {
+    background: var(--hover);
+}
+
+/* ===== Контейнер ===== */
 .container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 20px;
 }
 
+.container-wide {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 20px;
+}
+
+/* ===== Карточки ===== */
+.card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+}
+
+/* ===== Заголовки ===== */
 h2 {
-    color: #667eea;
+    color: var(--text-primary);
     margin-bottom: 20px;
-    font-size: 28px;
-    border-bottom: 3px solid #667eea;
-    padding-bottom: 10px;
+    font-size: 24px;
+    font-weight: 700;
 }
 
 h3 {
-    color: #764ba2;
-    margin: 20px 0 15px 0;
-    font-size: 20px;
+    color: var(--text-primary);
+    margin: 20px 0 12px 0;
+    font-size: 17px;
+    font-weight: 600;
 }
 
+/* ===== Формы ===== */
 input, textarea, select {
     width: 100%;
-    padding: 12px 15px;
-    margin: 10px 0;
-    border: 2px solid #e4e6eb;
-    border-radius: 8px;
-    font-size: 15px;
-    transition: border-color 0.3s;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
     font-family: inherit;
+    transition: border-color 0.15s;
 }
 
 input:focus, textarea:focus, select:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: var(--accent);
 }
 
 textarea {
     resize: vertical;
-    min-height: 100px;
+    min-height: 80px;
 }
 
+/* ===== Кнопки ===== */
 button {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--accent);
     color: white;
-    padding: 12px 25px;
+    padding: 10px 20px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius);
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    transition: transform 0.2s, box-shadow 0.2s;
-    margin-top: 10px;
+    transition: background-color 0.15s;
 }
 
 button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    background: var(--accent-hover);
 }
 
-button:active {
-    transform: translateY(0);
+button.secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
 }
 
-.post, .message {
-    border: 1px solid #e4e6eb;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 15px 0;
-    background: #f8f9fa;
-    transition: box-shadow 0.3s;
+button.secondary:hover {
+    background: var(--hover);
 }
 
-.post:hover, .message:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+button.danger {
+    background: var(--danger);
 }
 
-.post strong {
-    color: #667eea;
-    font-size: 16px;
-    display: block;
-    margin-bottom: 8px;
+button.danger:hover {
+    background: #c41e3a;
 }
 
-.post p {
+button.success {
+    background: var(--success);
+}
+
+button.success:hover {
+    background: #2a8f43;
+}
+
+/* ===== Посты ===== */
+.post {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.post-author {
+    font-weight: 600;
+    color: var(--text-primary);
     font-size: 15px;
-    line-height: 1.6;
-    margin: 10px 0;
 }
 
-.post small {
-    color: #65676b;
+.post-date {
+    color: var(--text-muted);
     font-size: 13px;
+    margin-left: auto;
+}
+
+.post-content {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.post-media {
+    margin: 12px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-height: 500px;
+}
+
+.post-media img,
+.post-media video {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    background: var(--bg-tertiary);
     display: block;
-    margin-top: 10px;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
 }
 
 .like-btn {
-    background: #ff6b6b;
-    padding: 8px 16px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
     font-size: 14px;
-    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .like-btn:hover {
-    background: #ff5252;
+    background: var(--hover);
+    color: var(--danger);
+    border-color: var(--danger);
 }
 
+.like-btn.liked {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: #fff0f0;
+}
+
+[data-theme="dark"] .like-btn.liked {
+    background: #3d1f1f;
+}
+
+/* ===== Создание поста ===== */
+.create-post {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.create-post textarea {
+    border: none;
+    background: var(--bg-tertiary);
+    resize: none;
+    min-height: 60px;
+    padding: 12px;
+}
+
+.create-post textarea:focus {
+    background: var(--bg-secondary);
+    border: 1px solid var(--accent);
+}
+
+.file-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.file-input-wrapper label {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    transition: background-color 0.15s;
+}
+
+.file-input-wrapper label:hover {
+    background: var(--hover);
+    color: var(--text-primary);
+}
+
+.file-input-wrapper input[type="file"] {
+    display: none;
+}
+
+.file-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== Друзья и пользователи ===== */
 .friend-item, .user-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
-    border: 1px solid #e4e6eb;
-    border-radius: 8px;
-    margin: 10px 0;
-    background: #f8f9fa;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    background: var(--bg-secondary);
+    transition: background-color 0.15s;
 }
 
 .friend-item:hover, .user-item:hover {
-    background: #f0f2f5;
+    background: var(--bg-tertiary);
 }
 
 .friend-item strong, .user-item strong {
-    color: #667eea;
-    font-size: 16px;
+    color: var(--text-primary);
+    font-size: 15px;
 }
 
-.add-friend-btn {
-    background: #4caf50;
-    padding: 8px 16px;
-    font-size: 14px;
-}
-
-.add-friend-btn:hover {
-    background: #45a049;
-}
-
-.message-form {
-    display: flex;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.message-form select {
-    flex: 1;
-}
-
-.message-form textarea {
-    flex: 2;
-    min-height: 50px;
-}
-
-.message-form button {
-    align-self: flex-end;
-    margin-top: 0;
-}
-
+/* ===== Чат ===== */
 .chat-container {
-    border: 2px solid #e4e6eb;
-    border-radius: 10px;
-    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
     max-height: 500px;
     overflow-y: auto;
-    background: #fafafa;
+    background: var(--bg-tertiary);
+    margin-bottom: 16px;
 }
 
 .chat-message {
-    padding: 12px 16px;
-    margin: 10px 0;
-    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 16px;
     max-width: 70%;
     word-wrap: break-word;
+    font-size: 14px;
 }
 
 .chat-message.sent {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--accent);
     color: white;
     margin-left: auto;
-    text-align: right;
+    border-bottom-right-radius: 4px;
 }
 
 .chat-message.received {
-    background: #e4e6eb;
-    color: #1c1e21;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
 }
 
 .chat-message strong {
     display: block;
-    margin-bottom: 5px;
-    font-size: 13px;
+    margin-bottom: 4px;
+    font-size: 12px;
     opacity: 0.8;
 }
 
 .chat-message small {
     display: block;
-    margin-top: 5px;
+    margin-top: 4px;
     font-size: 11px;
     opacity: 0.7;
 }
 
-.form-group {
-    margin: 15px 0;
+.message-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 600;
-    color: #65676b;
+.message-form textarea {
+    flex: 1;
+    min-height: 44px;
+    margin: 0;
 }
 
+.message-form button {
+    margin: 0;
+    height: 44px;
+}
+
+/* ===== Профиль ===== */
+.profile-header {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.profile-header h2 {
+    margin-bottom: 12px;
+}
+
+.profile-header p {
+    color: var(--text-secondary);
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+/* ===== Уведомления ===== */
 .alert {
     padding: 12px 16px;
-    border-radius: 8px;
-    margin: 15px 0;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 14px;
     font-weight: 500;
+    border: 1px solid;
 }
 
 .alert-success {
-    background: #d4edda;
-    color: #155724;
-    border: 1px solid #c3e6cb;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #c8e6c9;
 }
 
 .alert-error {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
+    background: #ffebee;
+    color: #b71c1c;
+    border-color: #ffcdd2;
 }
 
+[data-theme="dark"] .alert-success {
+    background: #1b3d1f;
+    color: #81c784;
+    border-color: #2e5c33;
+}
+
+[data-theme="dark"] .alert-error {
+    background: #3d1f1f;
+    color: #ef9a9a;
+    border-color: #5c2e2e;
+}
+
+/* ===== Ссылки ===== */
 a {
-    color: #667eea;
+    color: var(--accent);
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color 0.15s;
 }
 
 a:hover {
-    color: #764ba2;
+    color: var(--accent-hover);
     text-decoration: underline;
 }
 
-.profile-info {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-}
-
-.profile-info h2 {
-    color: white;
-    border-bottom: 3px solid rgba(255,255,255,0.3);
-}
-
-.profile-info p {
-    font-size: 16px;
-    margin: 10px 0;
-}
-
+/* ===== Пустое состояние ===== */
 .empty-state {
     text-align: center;
-    padding: 40px;
-    color: #65676b;
-    font-size: 16px;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
 }
 
 .empty-state::before {
     content: "📭";
     display: block;
-    font-size: 48px;
-    margin-bottom: 15px;
+    font-size: 40px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container, .container-wide {
+        margin: 12px;
+        padding: 12px;
+    }
+
+    .chat-message {
+        max-width: 85%;
+    }
 }

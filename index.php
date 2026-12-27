@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/models/User.php';
 
 $page = $_GET['page'] ?? 'home';
 
@@ -44,6 +45,10 @@ switch ($page) {
     case 'like':
         require 'controllers/PostController.php';
         PostController::like();
+        break;
+    case 'toggle_theme':
+        require 'controllers/ThemeController.php';
+        ThemeController::toggle();
         break;
     default:
         require 'controllers/PostController.php';
