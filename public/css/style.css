@@ -248,8 +248,15 @@ button.success:hover {
 
 .post-author {
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--accent);
     font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.post-author:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
 }
 
 .post-date {
@@ -568,4 +575,12 @@ a:hover {
     .chat-message {
         max-width: 85%;
     }
+}
+
+button.danger {
+    background: var(--danger);
+}
+
+button.danger:hover {
+    background: #c41e3a;
 }

@@ -6,6 +6,9 @@
     <?php if ($user['id'] == $_SESSION['user_id']): ?>
         <p><strong>Email:</strong> <?= htmlspecialchars($user['email']) ?></p>
     <?php endif; ?>
+    <p style="margin-top: 10px; font-size: 13px; color: var(--text-muted);">
+        Зарегистрирован: <?= date('d.m.Y', strtotime($user['created_at'])) ?>
+    </p>
 </div>
 
 <h3>Посты пользователя (<?= count($posts) ?>)</h3>
@@ -16,7 +19,9 @@
     <?php foreach ($posts as $post): ?>
         <div class="post">
             <div class="post-header">
-                <span class="post-author"><?= htmlspecialchars($user['username']) ?></span>
+                <a href="index.php?page=profile&id=<?= $post['user_id'] ?>" class="post-author">
+                    👤 <?= htmlspecialchars($user['username']) ?>
+                </a>
                 <span class="post-date"><?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></span>
             </div>
 

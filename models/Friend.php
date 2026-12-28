@@ -9,7 +9,7 @@ class Friend {
         $stmt = $db->prepare("SELECT id FROM friendships WHERE (user_id = ? AND friend_id = ?) OR (user_id = ? AND friend_id = ?)");
         $stmt->execute([$userId, $friendId, $friendId, $userId]);
         if ($stmt->fetch()) {
-            return false; // Заявка уже существует
+            return false;
         }
 
         $stmt = $db->prepare("INSERT INTO friendships (user_id, friend_id, status) VALUES (?, ?, 'pending')");
@@ -22,9 +22,22 @@ class Friend {
         return $stmt->execute([$friendId, $userId]);
     }
 
+    public static function rejectRequest($userId, $friendId) {
+        $db = Database::getInstance();
+        // Удаляем заявку полностью
+        $stmt = $db->prepare("DELETE FROM friendships WHERE user_id = ? AND friend_id = ?");
+        return $stmt->execute([$friendId, $userId]);
+    }
+
+    public static function removeFriend($userId, $friendId) {
+        $db = Database::getInstance();
+        // Удаляем запись о дружбе в обе стороны (user_id→friend_id и friend_id→user_id)
+        $stmt = $db->prepare("DELETE FROM friendships WHERE (user_id = ? AND friend_id = ?) OR (user_id = ? AND friend_id = ?)");
+        return $stmt->execute([$userId, $friendId, $friendId, $userId]);
+    }
+
     public static function getFriends($userId) {
         $db = Database::getInstance();
-        // Возвращаем ТОЛЬКО друзей (тех, кто НЕ является текущим пользователем)
         $stmt = $db->prepare("
             SELECT DISTINCT u.* FROM users u 
             JOIN friendships f ON (

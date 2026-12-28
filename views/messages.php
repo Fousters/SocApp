@@ -6,7 +6,7 @@
     <h2>💬 Сообщения</h2>
 
 <?php if ($selectedUser): ?>
-    <h3>Чат с <?= htmlspecialchars($selectedUser['username']) ?></h3>
+    <h3>Чат с <a href="index.php?page=profile&id=<?= $selectedUser['id'] ?>"><?= htmlspecialchars($selectedUser['username']) ?></a></h3>
 
     <div class="chat-container">
         <?php if (empty($messages)): ?>
@@ -14,7 +14,9 @@
         <?php else: ?>
             <?php foreach ($messages as $msg): ?>
                 <div class="chat-message <?= $msg['sender_id'] == $_SESSION['user_id'] ? 'sent' : 'received' ?>">
-                    <strong><?= htmlspecialchars($msg['username']) ?></strong>
+                    <a href="index.php?page=profile&id=<?= $msg['sender_id'] ?>" style="color: inherit; text-decoration: none;">
+                        <strong><?= htmlspecialchars($msg['username']) ?></strong>
+                    </a>
                     <p><?= nl2br(htmlspecialchars($msg['content'])) ?></p>
                     <small><?= date('d.m.Y H:i', strtotime($msg['created_at'])) ?></small>
                 </div>
@@ -28,20 +30,20 @@
         <button type="submit">Отправить</button>
     </form>
 <?php else: ?>
-    <p style="color: #65676b; margin-bottom: 20px;">Выберите пользователя из списка ниже, чтобы начать общение:</p>
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">Выберите пользователя из списка ниже, чтобы начать общение:</p>
 <?php endif; ?>
 
     <h3>👥 Пользователи</h3>
 <?php foreach ($users as $user): ?>
     <?php if ($user['id'] != $_SESSION['user_id'] && (!$selectedUser || $user['id'] != $selectedUser['id'])): ?>
         <div class="user-item">
-            <div>
+            <a href="index.php?page=profile&id=<?= $user['id'] ?>" style="text-decoration: none; color: inherit; flex: 1;">
                 <strong>👤 <?= htmlspecialchars($user['username']) ?></strong>
-                <?php if ($user['full_name']): ?>
-                    <span style="color: #65676b; margin-left: 10px;"><?= htmlspecialchars($user['full_name']) ?></span>
+                <?php if (!empty($user['full_name'])): ?>
+                    <span style="color: var(--text-secondary); margin-left: 10px;"><?= htmlspecialchars($user['full_name']) ?></span>
                 <?php endif; ?>
-            </div>
-            <a href="index.php?page=messages&with=<?= $user['id'] ?>" style="padding: 8px 16px; background: #667eea; color: white; border-radius: 6px;">💬 Написать</a>
+            </a>
+            <a href="index.php?page=messages&with=<?= $user['id'] ?>" style="padding: 8px 16px; background: var(--accent); color: white; border-radius: 6px; text-decoration: none;">💬 Написать</a>
         </div>
     <?php endif; ?>
 <?php endforeach; ?>

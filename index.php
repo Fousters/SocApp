@@ -34,6 +34,14 @@ switch ($page) {
         require 'controllers/FriendController.php';
         FriendController::accept();
         break;
+    case 'reject_friend':
+        require 'controllers/FriendController.php';
+        FriendController::reject();
+        break;
+    case 'remove_friend':
+        require 'controllers/FriendController.php';
+        FriendController::remove();
+        break;
     case 'messages':
         require 'controllers/MessageController.php';
         MessageController::show();
