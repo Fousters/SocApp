@@ -54,6 +54,10 @@ switch ($page) {
         require 'controllers/PostController.php';
         PostController::like();
         break;
+    case 'delete_post':
+        require 'controllers/PostController.php';
+        PostController::delete();
+        break;
     case 'toggle_theme':
         require 'controllers/ThemeController.php';
         ThemeController::toggle();

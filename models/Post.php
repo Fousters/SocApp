@@ -48,4 +48,29 @@ class Post {
             return $stmt->execute([$userId, $postId]);
         }
     }
+
+    public static function delete($postId, $userId) {
+        $db = Database::getInstance();
+
+        // Сначала проверяем, что пост принадлежит этому пользователю
+        $stmt = $db->prepare("SELECT id, image FROM posts WHERE id = ? AND user_id = ?");
+        $stmt->execute([$postId, $userId]);
+        $post = $stmt->fetch();
+
+        if (!$post) {
+            return false; // Пост не найден или не принадлежит пользователю
+        }
+
+        // Удаляем файл медиа, если он есть
+        if (!empty($post['image'])) {
+            $filePath = __DIR__ . '/../' . $post['image'];
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+        }
+
+        // Удаляем пост (лайки удалятся автоматически благодаря CASCADE)
+        $stmt = $db->prepare("DELETE FROM posts WHERE id = ?");
+        return $stmt->execute([$postId]);
+    }
 }

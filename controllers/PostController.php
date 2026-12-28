@@ -99,4 +99,25 @@ class PostController {
         header('Location: ' . $referer);
         exit;
     }
+
+    public static function delete() {
+        if (!isset($_SESSION['user_id']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: index.php');
+            exit;
+        }
+
+        $postId = $_POST['post_id'] ?? null;
+        if ($postId) {
+            $result = Post::delete($postId, $_SESSION['user_id']);
+            if ($result) {
+                $_SESSION['success'] = "Пост удалён.";
+            } else {
+                $_SESSION['error'] = "Не удалось удалить пост или вы не являетесь его автором.";
+            }
+        }
+
+        $referer = $_SERVER['HTTP_REFERER'] ?? 'index.php';
+        header('Location: ' . $referer);
+        exit;
+    }
 }

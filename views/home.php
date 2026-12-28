@@ -48,6 +48,13 @@
                         <?= $post['user_liked'] ? '❤️' : '🤍' ?> <?= $post['likes_count'] ?>
                     </button>
                 </form>
+
+                <?php if ($post['user_id'] == $_SESSION['user_id']): ?>
+                    <form method="POST" action="index.php?page=delete_post" style="display: inline; margin-left: auto;" onsubmit="return confirm('Вы уверены, что хотите удалить этот пост?');">
+                        <input type="hidden" name="post_id" value="<?= $post['id'] ?>">
+                        <button type="submit" class="danger" style="padding: 6px 14px; font-size: 14px;">🗑️ Удалить</button>
+                    </form>
+                <?php endif; ?>
             </div>
         </div>
     <?php endforeach; ?>
