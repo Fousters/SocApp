@@ -18,8 +18,11 @@
     <?php foreach ($posts as $post): ?>
         <div class="post">
             <div class="post-header">
+                <img src="<?= htmlspecialchars($post['avatar'] ?: 'uploads/avatars/default.png') ?>"
+                     alt="<?= htmlspecialchars($post['username']) ?>"
+                     class="avatar avatar-small">
                 <a href="index.php?page=profile&id=<?= $post['user_id'] ?>" class="post-author">
-                    👤 <?= htmlspecialchars($post['username']) ?>
+                    <?= htmlspecialchars($post['username']) ?>
                 </a>
                 <span class="post-date"><?= date('d.m.Y H:i', strtotime($post['created_at'])) ?></span>
             </div>

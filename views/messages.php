@@ -37,13 +37,18 @@
 <?php foreach ($users as $user): ?>
     <?php if ($user['id'] != $_SESSION['user_id'] && (!$selectedUser || $user['id'] != $selectedUser['id'])): ?>
         <div class="user-item">
-            <a href="index.php?page=profile&id=<?= $user['id'] ?>" style="text-decoration: none; color: inherit; flex: 1;">
-                <strong>👤 <?= htmlspecialchars($user['username']) ?></strong>
-                <?php if (!empty($user['full_name'])): ?>
-                    <span style="color: var(--text-secondary); margin-left: 10px;"><?= htmlspecialchars($user['full_name']) ?></span>
-                <?php endif; ?>
+            <a href="index.php?page=profile&id=<?= $user['id'] ?>" style="text-decoration: none; color: inherit; flex: 1; display: flex; align-items: center;">
+                <img src="<?= htmlspecialchars($user['avatar'] ?: 'uploads/avatars/default.png') ?>"
+                     alt="<?= htmlspecialchars($user['username']) ?>"
+                     class="avatar user-avatar">
+                <div>
+                    <strong>👤 <?= htmlspecialchars($user['username']) ?></strong>
+                    <?php if (!empty($user['full_name'])): ?>
+                        <div style="color: var(--text-secondary); font-size: 13px;"><?= htmlspecialchars($user['full_name']) ?></div>
+                    <?php endif; ?>
+                </div>
             </a>
-            <a href="index.php?page=messages&with=<?= $user['id'] ?>" style="padding: 8px 16px; background: var(--accent); color: white; border-radius: 6px; text-decoration: none;">💬 Написать</a>
+            <a href="index.php?page=messages&with=<?= $user['id'] ?>" style="padding: 8px 16px; background: var(--accent); color: white; border-radius: 6px; text-decoration: none; font-size: 14px;">💬 Написать</a>
         </div>
     <?php endif; ?>
 <?php endforeach; ?>

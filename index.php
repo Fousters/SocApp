@@ -62,6 +62,18 @@ switch ($page) {
         require 'controllers/ThemeController.php';
         ThemeController::toggle();
         break;
+    case 'upload_avatar':
+        require 'controllers/AvatarController.php';
+        AvatarController::upload();
+        break;
+    case 'remove_avatar':
+        require 'controllers/AvatarController.php';
+        AvatarController::remove();
+        break;
+    case 'edit_profile':
+        require 'controllers/ProfileController.php';
+        ProfileController::edit();
+        break;
     default:
         require 'controllers/PostController.php';
         PostController::feed();
